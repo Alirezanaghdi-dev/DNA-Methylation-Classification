@@ -594,19 +594,23 @@ The final results of the project can be summarized as follows:
 
 ## Project Structure
 
-A recommended project structure is:
-
-```text│
+```text
+DNA-Methylation-Classification/
 ├── data/
 │   └── full_dataset.csv
-│
 ├── src/
-│    └── dna_methylation_classification.py
-│
-│── gitignore
-│ 
-├── README.md
-
+│   ├── config.py          # File paths and feature column constants
+│   ├── data_loader.py     # Data loading and descriptive statistics
+│   ├── eda.py   # Shapiro-Wilk normality test, log1p transform, IQR outlier removal
+│   ├── main.py             # Feature distributions, boxplots, methylation bar chart, correlation heatmap
+│   ├── modeling.py        # SelectKBest feature selection, Keras neural network, evaluation, model saving
+│   └── preprocessing.py            # Main entry point to run the full pipeline
+├── artifact/
+│   ├── plots/             # Generated EDA, feature importance, confusion matrix, and training curves
+│   └── models/
+│       └── dna_methylation_model.keras
+├── .gitignore
+└── README.md
 ```
 
 ---
@@ -631,10 +635,13 @@ cd DNA-Methylation-Classification
 pip install pandas numpy matplotlib seaborn plotly scipy scikit-learn tensorflow keras
 ```
 
-### 4. Run the Python Script
+### 4. Run the Pipeline
+
+Navigate to the `src/` directory and run `main.py`:
 
 ```bash
-python dna_methylation_classification.py
+cd src
+python main.py
 ```
 
 Make sure the dataset is available at:
